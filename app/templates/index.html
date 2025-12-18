@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>DevOps Ticket App</title>
+</head>
+<body style="font-family: Arial; max-width: 900px; margin: 30px auto;">
+  <h2>DevOps Ticket App</h2>
+
+  <h3>Create Ticket</h3>
+  <form method="post" action="/tickets" style="display:grid; gap:10px; grid-template-columns: 1fr 1fr;">
+    <input name="title" placeholder="Title (ex: Laptop slow)" required />
+    <input name="requester" placeholder="Requester (ex: Dinesh)" required />
+
+    <select name="issue_type" required>
+      <option value="Laptop">Laptop</option>
+      <option value="Network">Network</option>
+      <option value="Access">Access</option>
+      <option value="Printer">Printer</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <select name="priority" required>
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+
+    <button type="submit" style="grid-column: 1 / span 2; padding:10px;">Create</button>
+  </form>
+
+  <p style="margin-top:15px;">
+    <a href="/health">Health</a>
+  </p>
+
+  <h3>Tickets</h3>
+  <table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <tr>
+      <th>#</th><th>Title</th><th>Requester</th><th>Type</th><th>Priority</th><th>Status</th>
+    </tr>
+    {% for t in tickets %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ t.title }}</td>
+      <td>{{ t.requester }}</td>
+      <td>{{ t.issue_type }}</td>
+      <td>{{ t.priority }}</td>
+      <td>{{ t.status }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
